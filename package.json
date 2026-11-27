@@ -1,0 +1,19 @@
+{
+  "name": "bytama-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio hub for bytama.my.id, built from one data source with zero runtime dependencies.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "serve": "node scripts/serve.mjs",
+    "og": "node scripts/render-og.mjs",
+    "hooks": "node scripts/install-hooks.mjs"
+  }
+}
