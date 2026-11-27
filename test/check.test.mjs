@@ -65,4 +65,6 @@ broken('robots.txt missing', (box) => rm(join(box.dist, 'robots.txt')), /missing
 broken('sitemap.xml missing', (box) => rm(join(box.dist, 'sitemap.xml')), /missing dist\/sitemap\.xml/);
 broken('sitemap out of sync', (box) => edit(box, 'sitemap.xml', (x) => x.replace(/ {2}<url><loc>[^<]*gaji-art[^<]*<\/loc><\/url>\n/, '')), /sitemap has/);
 broken('canonical and og:url disagree', (box) => edit(box, 'projects/gaji-art/index.html', (h) => h.replace('<meta property="og:url" content="https://bytama.my.id/projects/gaji-art/">', '<meta property="og:url" content="https://bytama.my.id/">')), /og:url/);
+broken('font Cache-Control not detached', (box) => edit(box, '_headers', (h) => h.replace('  ! Cache-Control\n', '')), /conflicting Cache-Control/);
+broken('wrangler.jsonc without 404-page handling', (box) => writeFile(join(box.root, 'wrangler.jsonc'), '{ "name": "x", "assets": { "directory": "./dist" } }\n'), /not_found_handling/);
 broken('CSP loosened with unsafe-inline', (box) => edit(box, '_headers', (h) => h.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")), /unsafe-inline/);

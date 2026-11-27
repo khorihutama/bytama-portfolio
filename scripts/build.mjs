@@ -110,6 +110,7 @@ function headersFile(scriptHashes) {
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/fonts/*
+  ! Cache-Control
   Cache-Control: public, max-age=2592000
 `;
 }

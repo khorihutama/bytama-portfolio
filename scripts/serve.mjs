@@ -16,15 +16,22 @@ const TYPES = {
 };
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.xml', '.txt']);
 
-/** Parse Cloudflare Pages _headers: a path pattern line followed by indented "Name: value" lines. */
+/**
+ * Parse a Cloudflare _headers file: a path pattern line followed by indented "Name: value" lines.
+ * Like Cloudflare, every matching rule applies in file order, the same header from several rules is
+ * joined with ", ", and an indented "! Name" line detaches (removes) that header set by earlier rules.
+ */
 export function parseHeaders(text) {
   const rules = [];
   let cur = null;
   for (const line of text.split(/\r?\n/)) {
     if (!line.trim() || line.trim().startsWith('#')) continue;
     if (/^\s/.test(line)) {
-      const i = line.indexOf(':');
-      if (cur && i > 0) cur.headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]);
+      if (!cur) continue;
+      const t = line.trim();
+      if (t.startsWith('!')) { cur.headers.push([t.slice(1).trim(), null]); continue; }
+      const i = t.indexOf(':');
+      if (i > 0) cur.headers.push([t.slice(0, i).trim(), t.slice(i + 1).trim()]);
     } else {
       const re = new RegExp(`^${line.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
       cur = { re, headers: [] };
@@ -33,7 +40,14 @@ export function parseHeaders(text) {
   }
   return (path) => {
     const out = {};
-    for (const r of rules) if (r.re.test(path)) for (const [k, v] of r.headers) out[k.toLowerCase()] = v;
+    for (const r of rules) {
+      if (!r.re.test(path)) continue;
+      for (const [k, v] of r.headers) {
+        const key = k.toLowerCase();
+        if (v === null) delete out[key];
+        else out[key] = key in out ? `${out[key]}, ${v}` : v;
+      }
+    }
     return out;
   };
 }

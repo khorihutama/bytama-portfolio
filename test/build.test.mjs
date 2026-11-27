@@ -81,5 +81,6 @@ test('build output has the expected files and pages', async () => {
     const headers = await read(join(box.dist, '_headers'));
     assert.match(headers, /script-src 'self' 'sha256-[A-Za-z0-9+/=]{44}'; style-src 'self'/);
     assert.doesNotMatch(headers, /includeSubDomains/, 'HSTS must not cover other subdomains of bytama.my.id');
+    assert.ok(headers.includes('/assets/fonts/*\n  ! Cache-Control\n  Cache-Control: public, max-age=2592000\n'), 'font block detaches the inherited Cache-Control');
   } finally { await box.cleanup(); }
 });

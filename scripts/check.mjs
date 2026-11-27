@@ -11,6 +11,10 @@ import { pathToFileURL } from 'node:url';
 import { ROOT } from './build.mjs';
 import { pngSize } from './lib/png.mjs';
 import { FORBIDDEN, OLD_BRAND, JS_BUDGET, HOME_BUDGET, BOT_TRAILERS } from './lib/rules.mjs';
+import { parseHeaders } from './serve.mjs';
+
+/** JSON with // line comments (as used in wrangler.jsonc). */
+export const parseJsonc = (text) => JSON.parse(text.replace(/^\s*\/\/.*$/gm, ''));
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 const toPosix = (p) => p.split(sep).join('/');
@@ -143,6 +147,23 @@ export async function check({ root = ROOT, dist = join(root, 'dist'), git = true
     if (!csp.includes(d)) fail(`CSP is missing ${d}`);
   }
   if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP must not allow unsafe-inline or unsafe-eval');
+  // headers as the host resolves them: matching rules merge, so a file must never get two cache policies
+  const headersFor = parseHeaders(headers);
+  for (const f of files) {
+    const path = `/${rel(f)}`;
+    const cc = headersFor(path)['cache-control'];
+    if (cc && (cc.match(/max-age=/g) || []).length > 1) fail(`${path} resolves to conflicting Cache-Control "${cc}" — detach with "! Cache-Control"`);
+  }
+
+  // ---------- Workers Static Assets config ----------
+  const wranglerPath = join(root, 'wrangler.jsonc');
+  if (existsSync(wranglerPath)) {
+    try {
+      const cfg = parseJsonc(await readFile(wranglerPath, 'utf8'));
+      if (cfg.assets?.directory !== './dist') fail('wrangler.jsonc: assets.directory must be "./dist"');
+      if (cfg.assets?.not_found_handling !== '404-page') fail('wrangler.jsonc: assets.not_found_handling must be "404-page"');
+    } catch (e) { fail(`wrangler.jsonc: ${e.message}`); }
+  }
 
   // ---------- single source of truth ----------
   const home = pages['index.html'] || '';
