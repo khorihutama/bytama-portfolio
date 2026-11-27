@@ -1,0 +1,207 @@
+{
+  "origin": "https://bytama.my.id",
+  "brand": "bytama.my.id",
+  "name": "Khori Hutama",
+  "role": "Backend Engineer & AppSec Practitioner",
+  "roleLine": "// backend engineer & appsec practitioner",
+  "status": "open to opportunities",
+  "themeColor": { "light": "#F5F7FA", "dark": "#0B0F14" },
+  "linksCheckedOn": "2026-11-27",
+  "home": {
+    "title": "Khori Hutama — Backend Engineer & AppSec Practitioner · bytama.my.id",
+    "description": "Khori Hutama builds backend systems in TypeScript/NestJS, Go and PHP — APIs, data models, queues and authentication — and does hands-on application security work.",
+    "ogTitle": "Khori Hutama — Backend Engineer & AppSec Practitioner",
+    "ogDescription": "APIs, data, queues and secure delivery. Live apps, sanitized NDA case studies, and notes from blog.bytama.my.id."
+  },
+  "person": {
+    "email": "khori@bytama.my.id",
+    "github": "https://github.com/khorihutama",
+    "linkedin": "https://linkedin.com/in/bukhoriabdul",
+    "blog": "https://blog.bytama.my.id/",
+    "resume": "https://khorihutama.github.io/resume/",
+    "compact": "https://khorihutama.github.io/",
+    "knowsAbout": ["Backend engineering", "TypeScript", "NestJS", "Go", "PostgreSQL", "RabbitMQ", "Application security", "Penetration testing"]
+  },
+  "rss": {
+    "url": "https://blog.bytama.my.id/rss.xml",
+    "show": 4,
+    "timeoutMs": 8000
+  },
+  "nav": [
+    { "id": "about", "verb": "GET", "path": "/about", "code": "200 OK" },
+    { "id": "experience", "verb": "GET", "path": "/experience", "code": "200 OK" },
+    { "id": "security", "verb": "GET", "path": "/security", "code": "200 OK" },
+    { "id": "stack", "verb": "GET", "path": "/stack", "code": "200 OK" },
+    { "id": "projects", "verb": "GET", "path": "/projects", "code": "200 OK" },
+    { "id": "writing", "verb": "GET", "path": "/writing", "code": "200 OK" },
+    { "id": "architecture", "verb": "GET", "path": "/architecture", "code": "200 OK" },
+    { "id": "contact", "verb": "POST", "path": "/contact", "code": "201 Created" }
+  ],
+  "hero": {
+    "h1": "I build the parts of the product you never see, and never notice failing.",
+    "lead": "Backend engineer with four years across SaaS and security platforms. I work mainly in TypeScript/NestJS and Go, with PHP when it fits — APIs, data models, authentication, queues, and the unglamorous details that keep systems reliable. Alongside that I do hands-on application security work: testing, incident response, and the reporting that turns findings into fixes.",
+    "metrics": [
+      { "label": "Years in backend", "value": "4" },
+      { "label": "Findings triaged", "value": "100+" },
+      { "label": "PoC engagements", "value": "15+" },
+      { "label": "Live apps", "derive": "projects.live" }
+    ]
+  },
+  "playground": {
+    "title": "API response playground",
+    "note": "static samples · no live API",
+    "endpoints": [
+      {
+        "id": "about", "label": "GET /about", "cmd": "curl -s https://bytama.my.id/about", "status": "200 OK · GET /about", "http": 200,
+        "body": {
+          "name": "Khori Hutama",
+          "role": "Backend Engineer & AppSec Practitioner",
+          "experience_years": 4,
+          "focus": ["APIs", "data", "security"],
+          "stack": ["TypeScript", "NestJS", "Go", "PostgreSQL"],
+          "recent_work": ["Kelana", "Hadir", "AmbulansKu"],
+          "status": "open_to_work"
+        }
+      },
+      {
+        "id": "security", "label": "GET /security", "cmd": "curl -s https://bytama.my.id/security", "status": "200 OK · GET /security", "http": 200,
+        "body": {
+          "findings_triaged": "100+",
+          "environments_tested": 4,
+          "poc_engagements": "15+",
+          "practice": ["VAPT", "incident_response", "reporting"],
+          "finding_classes": ["broken_access_control", "xss", "api_security", "security_misconfiguration", "vulnerable_dependencies"],
+          "scoring": "CVSS"
+        }
+      },
+      { "id": "projects", "label": "GET /projects?status=live", "cmd": "curl -s 'https://bytama.my.id/projects?status=live'", "status": "200 OK · GET /projects?status=live", "http": 200, "derive": "projects.live" },
+      { "id": "writing", "label": "GET /writing?limit=2", "cmd": "curl -s 'https://bytama.my.id/writing?limit=2'", "status": "200 OK · GET /writing?limit=2", "http": 200, "derive": "writing", "limit": 2 },
+      {
+        "id": "contact", "label": "POST /contact", "cmd": "curl -s -X POST https://bytama.my.id/contact -d '{\"hello\":true}'", "status": "201 Created · POST /contact", "http": 201,
+        "body": {
+          "email": "khori@bytama.my.id",
+          "github": "https://github.com/khorihutama",
+          "linkedin": "https://linkedin.com/in/bukhoriabdul",
+          "blog": "https://blog.bytama.my.id/"
+        }
+      }
+    ]
+  },
+  "experience": [
+    {
+      "title": "Backend Engineer",
+      "org": "Xcidic — internal security platforms",
+      "items": [
+        "Design and maintain REST and GraphQL APIs for internal security tooling.",
+        "Model database schemas and authentication flows used across multiple services.",
+        "Build integrations with third-party services and background jobs on message queues.",
+        "Apply OWASP-aligned secure coding practices across the backend.",
+        "Work with Docker, Kubernetes, RabbitMQ, Firebase, and Prisma day to day."
+      ]
+    }
+  ],
+  "security": {
+    "lead": "Alongside backend development, I do hands-on application security work — testing, incident response, and the reporting that turns findings into fixes.",
+    "stats": [
+      { "value": "100+", "label": "findings triaged" },
+      { "value": "4", "label": "environments tested" },
+      { "value": "15+", "label": "PoC engagements" }
+    ],
+    "cards": [
+      {
+        "title": "VAPT & application security assessments", "badge": "VAPT",
+        "text": "End-to-end vulnerability assessment and penetration testing on 3 production web applications and 1 staging environment, combining manual testing with automated scanning. Identified, triaged, and validated 100+ findings — broken access control, XSS, API security issues, misconfigurations, and vulnerable dependencies (CVEs).",
+        "tags": ["Manual pentesting", "DAST", "OWASP Top 10", "CVE triage"]
+      },
+      {
+        "title": "Incident response — Microsoft 365 & Exchange", "badge": "IR",
+        "text": "Investigated Microsoft 365 and Exchange incidents involving compromised accounts, malicious mail connectors, and email abuse. Handled triage, log analysis, and root cause analysis, and coordinated remediation with the affected teams.",
+        "tags": ["Exchange Online", "Log analysis", "Root cause analysis"]
+      },
+      {
+        "title": "Security reporting & remediation tracking", "badge": "Reporting",
+        "text": "Assessment reports with CVSS scoring, proof-of-concept evidence, risk analysis, and prioritized fixes — then working with development teams to validate them. This work fed into the [application security dashboard](#p-appsec-dashboard) below.",
+        "tags": ["CVSS", "Risk analysis", "Remediation tracking"]
+      }
+    ]
+  },
+  "stack": [
+    { "title": "Languages & frameworks", "items": ["TypeScript / JavaScript", "Go / Gin", "PHP", "Python", "NestJS", "React / Next.js / Vite", "TanStack Query / Router", "Tailwind CSS"] },
+    { "title": "Data & messaging", "items": ["PostgreSQL", "Redis", "Prisma / GORM", "MongoDB", "RabbitMQ", "Socket.IO", "Supabase / PostGIS"] },
+    { "title": "Infra & delivery", "items": ["Docker / Compose", "Turborepo / pnpm workspaces", "Cloudflare Workers", "GitHub Actions", "GitHub Pages", "Vitest / Playwright"] }
+  ],
+  "projectsLead": "Live apps, public repositories, and private systems I can describe at a high level. Live demos are linked only when the deployment is up.",
+  "categories": [
+    { "id": "all", "label": "ALL" },
+    { "id": "live", "label": "LIVE APPS" },
+    { "id": "nda", "label": "APPSEC / NDA" },
+    { "id": "oss", "label": "OPEN SOURCE / API" }
+  ],
+  "writingLead": "Notes on the systems I run — the latest posts from [blog.bytama.my.id](https://blog.bytama.my.id/).",
+  "architecture": {
+    "title": "Representative architecture",
+    "lead": "A simplified shape of the systems I work on — not any single employer's actual diagram.",
+    "hint": " Select a component to see its flow, trust boundary, and security controls.",
+    "viewBox": "0 0 340 496",
+    "default": "gateway",
+    "zones": [
+      { "label": "INTERNET", "x": 4, "y": 4, "w": 332, "h": 64 },
+      { "label": "EDGE", "x": 4, "y": 74, "w": 332, "h": 64 },
+      { "label": "PRIVATE NETWORK", "x": 4, "y": 144, "w": 332, "h": 244 },
+      { "label": "DATA TIER", "x": 4, "y": 396, "w": 332, "h": 94 }
+    ],
+    "edges": [
+      { "from": "client", "to": "edge", "d": "M170 62 V82" },
+      { "from": "edge", "to": "gateway", "d": "M170 132 V164" },
+      { "from": "gateway", "to": "auth", "d": "M130 214 L72 234" },
+      { "from": "gateway", "to": "services", "d": "M170 214 V234" },
+      { "from": "services", "to": "queue", "d": "M220 260 H226" },
+      { "from": "queue", "to": "workers", "d": "M278 284 V314" },
+      { "from": "auth", "to": "postgres", "d": "M62 284 L90 422" },
+      { "from": "services", "to": "postgres", "d": "M160 284 L124 422" },
+      { "from": "services", "to": "redis", "d": "M182 284 L230 422" },
+      { "from": "workers", "to": "postgres", "d": "M246 364 L152 422" }
+    ],
+    "nodes": [
+      { "id": "client", "label": "Client", "aria": "Client", "x": 110, "y": 14, "w": 120,
+        "title": "Client", "role": "Browser or mobile app calling the public API.", "flow": "HTTPS requests with a bearer token → edge.",
+        "zone": "Internet", "trust": "Untrusted: everything it sends is validated server-side.",
+        "controls": ["HTTPS only, with HSTS", "No secrets in client bundles", "Short-lived tokens"] },
+      { "id": "edge", "label": "Edge proxy · WAF", "aria": "Edge proxy and WAF", "x": 90, "y": 84, "w": 160,
+        "title": "Edge proxy · WAF", "role": "TLS termination and first filter in front of the API.", "flow": "Client → edge → API gateway.",
+        "zone": "Internet → private", "trust": "The only public entry point.",
+        "controls": ["WAF rules and request size limits", "Origin reachable only through the edge", "Security headers set once, here"] },
+      { "id": "gateway", "label": "API gateway · NestJS", "aria": "API gateway", "x": 76, "y": 166, "w": 188, "kind": "gate",
+        "title": "API gateway · NestJS", "role": "Single entry point that authenticates requests and routes them to services.", "flow": "Edge → gateway → auth and domain services.",
+        "zone": "Private network", "trust": "First component inside; nothing behind it trusts the client.",
+        "controls": ["Token verification and role checks on every route", "Schema validation of bodies and query strings", "Rate limiting per client", "Errors without stack traces or internal names"] },
+      { "id": "auth", "label": "Auth", "aria": "Auth service", "x": 12, "y": 236, "w": 100,
+        "title": "Auth service", "role": "Issues and validates sessions, owns credentials and roles.", "flow": "Gateway → auth → PostgreSQL.",
+        "zone": "Private network", "trust": "The only service that touches password hashes.",
+        "controls": ["Salted, slow password hashing", "Role-based authorization", "Login events written to an audit log"] },
+      { "id": "services", "label": "Services", "aria": "Domain services", "x": 120, "y": 236, "w": 100,
+        "title": "Domain services", "role": "Business logic: users, reports, notifications.", "flow": "Gateway → services → PostgreSQL and Redis; jobs published to the queue.",
+        "zone": "Private network", "trust": "Re-checks authorization per resource, not only per route.",
+        "controls": ["Object-level access checks — broken access control is OWASP Top 10 A01", "Parameterized queries through the ORM", "Least-privilege database role per service"] },
+      { "id": "queue", "label": "RabbitMQ", "aria": "Message queue", "x": 228, "y": 236, "w": 100,
+        "title": "Message queue · RabbitMQ", "role": "Async jobs and audit events between services.", "flow": "Services → queue → workers.",
+        "zone": "Private network", "trust": "Never exposed publicly.",
+        "controls": ["Separate credentials per service", "Dead-letter queues for failed messages", "Messages carry IDs, not secrets"] },
+      { "id": "workers", "label": "Workers", "aria": "Background workers", "x": 228, "y": 316, "w": 100,
+        "title": "Background workers", "role": "Third-party integrations, scan ingestion, and notifications.", "flow": "Queue → workers → PostgreSQL and external APIs.",
+        "zone": "Private → outbound", "trust": "The only place calls leave the network.",
+        "controls": ["Retries with backoff and idempotent handlers", "Secrets from the environment, never from code", "Request-response logs without sensitive fields"] },
+      { "id": "postgres", "label": "PostgreSQL", "aria": "PostgreSQL", "x": 40, "y": 424, "w": 120, "kind": "data",
+        "title": "PostgreSQL", "role": "System of record.", "flow": "Auth, services, and workers → PostgreSQL.",
+        "zone": "Data tier", "trust": "Reachable only from the private network.",
+        "controls": ["Least-privilege roles per service", "Reviewed migrations", "No public endpoint"] },
+      { "id": "redis", "label": "Redis", "aria": "Redis", "x": 180, "y": 424, "w": 120, "kind": "data",
+        "title": "Redis", "role": "Cache and short-lived locks — for example seat locks in a booking flow.", "flow": "Services → Redis.",
+        "zone": "Data tier", "trust": "Private only.",
+        "controls": ["Authentication enabled", "TTL on every key", "No sensitive data stored"] }
+    ]
+  },
+  "contact": {
+    "request": "// send a message — any of these work"
+  }
+}

@@ -1,0 +1,697 @@
+[
+  {
+    "slug": "tumbuh-kembang",
+    "category": "live",
+    "catLabel": "Live app",
+    "name": "TumbuhKembang",
+    "title": "TumbuhKembang — child development screening",
+    "summary": "A static, mobile-first screening aid with 108 representative Denver II milestones. It shows only the items that matter for the child's age and turns the answers into a Normal, Suspect, or Untestable result — no account, no backend.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "links": {
+      "live": "https://khorihutama.github.io/tumbuh-kembang/",
+      "github": "https://github.com/khorihutama/tumbuh-kembang"
+    },
+    "page": {
+      "description": "Case study: a static, mobile-first Denver II-style screening aid with 108 milestones, simplified scoring, corrected age, and no backend — nothing leaves the browser.",
+      "ogDescription": "A static screening aid with 108 milestones and no backend. Case study by Khori Hutama.",
+      "role": "// case study · live app",
+      "lead": "A screening aid that opens on a phone, shows only the milestones that matter for the child's age, and turns the answers into a clear Normal, Suspect, or Untestable result — without an account or a backend.",
+      "schema": {
+        "type": "SoftwareApplication",
+        "applicationCategory": "HealthApplication"
+      },
+      "facts": [
+        [
+          "Type",
+          "Static web app, mobile-first"
+        ],
+        [
+          "Stack",
+          "HTML, CSS, JavaScript — no build step"
+        ],
+        [
+          "Hosting",
+          "GitHub Pages"
+        ],
+        [
+          "Data",
+          "108 milestones across 4 Denver II sectors"
+        ],
+        [
+          "Languages",
+          "English and Indonesian"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "Paper charts don't fit a short visit",
+          "lead": "Screening a child against Denver II-style milestones means working through item age bands by hand, and paper charts are awkward to use on a phone during a short visit. The goal was an aid that opens on a phone, narrows the items to the child's age, and gives a clear result."
+        },
+        {
+          "step": "02 · Architecture / Solution",
+          "title": "Everything runs in the page",
+          "figure": "tumbuh-kembang",
+          "paragraphs": [
+            "108 representative milestones across the four Denver II sectors — Personal–Social, Fine Motor–Adaptive, Language, and Gross Motor — each carrying 25th, 50th, 75th, and 90th percentile ages.",
+            "The checklist groups items into expected by now, due around now, and coming up next, while a windowed chart view draws one bar per item so the full chart stays readable on a phone screen.",
+            "Scoring follows the Denver II method in simplified form: a Fail on an expected item is a Delay, a Fail in the 75–90% band is a Caution, and a Refusal makes the result Untestable. Premature births under 24 months use corrected age."
+          ]
+        },
+        {
+          "step": "03 · Security / Outcome",
+          "title": "Private by construction",
+          "cards": [
+            {
+              "title": "Security & privacy",
+              "items": [
+                "No account, backend, or database — there is no server-side store to protect or breach.",
+                "Screening history lives in page memory for comparing repeat screenings in one session; nothing is sent to a server.",
+                "Plain HTML, CSS, and JavaScript with no build step keeps the dependency surface small and auditable."
+              ]
+            },
+            {
+              "title": "Outcome",
+              "items": [
+                "Deploys unchanged to GitHub Pages as a single static site.",
+                "Toggles between English and Indonesian.",
+                "Remains an unofficial screening aid for education and screening support, not a diagnosis."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gaji-art",
+    "category": "live",
+    "catLabel": "Live app",
+    "name": "GajiART",
+    "title": "GajiART — payroll & cash-advance calculator",
+    "summary": "A mobile-first React app that accrues a household assistant's pay per calendar day and carries cash advances forward as debt into the next month — the answer a spreadsheet can't give on a phone between payments.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TanStack",
+      "Zod"
+    ],
+    "links": {
+      "live": "https://gaji-art.bytama.my.id/",
+      "github": "https://github.com/khorihutama/gaji-art"
+    },
+    "page": {
+      "description": "Case study: a mobile-first React payroll and cash-advance calculator that accrues pay per calendar day, carries debt forward, and runs entirely in the browser.",
+      "ogDescription": "Pay accrued per calendar day, cash advances carried forward as debt, no backend. Case study by Khori Hutama.",
+      "role": "// case study · live app",
+      "lead": "A phone-first calculator that answers two questions at any moment: how much pay has accrued so far, and how far a cash advance has pushed the balance into debt.",
+      "schema": {
+        "type": "SoftwareApplication",
+        "applicationCategory": "FinanceApplication"
+      },
+      "facts": [
+        [
+          "Type",
+          "Web app, mobile-first"
+        ],
+        [
+          "Stack",
+          "React, TypeScript, Vite, TanStack Router/Query/Form/Table, Tailwind CSS, Zod"
+        ],
+        [
+          "Data",
+          "localStorage, validated JSON export and import"
+        ],
+        [
+          "Tests",
+          "Vitest unit tests for the salary engine"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "Daily work, monthly pay, early advances",
+          "lead": "Household assistants in Indonesia are usually paid a monthly salary while working every day, and they often take cash advances before that month's pay has accrued. Tracking this by hand leaves two questions open at any moment: how much pay has accrued so far, and how far a cash advance has pushed the balance into debt. A spreadsheet handles it until someone needs the answer on a phone, between payments."
+        },
+        {
+          "step": "02 · Architecture / Solution",
+          "title": "Pay accrues per calendar day",
+          "paragraphs": [
+            "Monthly salary is divided by the days in that month and multiplied by days present, with attendance marked on a monthly calendar where only absent days are tapped.",
+            "Cash advances and repayments are recorded by date, amount, type, and method, and the cumulative balance carries any negative amount forward as debt into the next month's opening balance.",
+            "A recap view shows opening balance, accrued pay, amount taken, and closing balance per worker and month, with the full withdrawal history in a sortable table."
+          ]
+        },
+        {
+          "step": "03 · Security / Outcome",
+          "title": "No login, no backend, no server cost",
+          "cards": [
+            {
+              "title": "Data & privacy",
+              "items": [
+                "Runs entirely in the browser with no login, backend, or server cost.",
+                "Data lives in localStorage and moves between devices through a validated JSON export and import."
+              ]
+            },
+            {
+              "title": "Outcome",
+              "items": [
+                "The salary engine is covered by Vitest unit tests.",
+                "Works on a phone with no setup — add a worker, mark absences, and record a cash advance to see the balance update."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ambulansku",
+    "category": "live",
+    "catLabel": "Live app",
+    "name": "AmbulansKu",
+    "title": "AmbulansKu — AI-powered emergency medical access",
+    "summary": "Built during a Vibathon (AI-assisted hackathon): an AI triage that understands natural Indonesian, then finds nearby ambulances and healthcare facilities with geospatial search and one-tap contact.",
+    "tags": [
+      "Next.js 16",
+      "Vercel AI SDK",
+      "OpenRouter",
+      "Supabase",
+      "PostGIS",
+      "PWA"
+    ],
+    "badges": [
+      "Vibathon"
+    ],
+    "links": {
+      "live": "https://ambulansku.my.id/",
+      "github": "https://github.com/khorihutama/ambulansku"
+    },
+    "page": {
+      "description": "Case study: an AI-powered triage in natural Indonesian with geospatial search for nearby ambulances and healthcare facilities, built as a PWA during a Vibathon.",
+      "ogDescription": "AI triage in natural Indonesian, geospatial facility search, one-tap contact. Case study by Khori Hutama.",
+      "role": "// case study · live app · vibathon",
+      "lead": "Built during a Vibathon (AI-assisted hackathon), AmbulansKu helps people in Indonesia find nearby ambulances and healthcare facilities from a request written in natural Indonesian.",
+      "schema": {
+        "type": "SoftwareApplication",
+        "applicationCategory": "HealthApplication"
+      },
+      "facts": [
+        [
+          "Type",
+          "Progressive Web App, mobile-first"
+        ],
+        [
+          "Stack",
+          "Next.js 16, TypeScript, Vercel AI SDK, OpenRouter, Supabase, PostGIS, Google Maps API, Tailwind CSS v4, shadcn/ui"
+        ],
+        [
+          "Hosting",
+          "Render"
+        ],
+        [
+          "Context",
+          "Vibathon project (AI-assisted hackathon)"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "The fastest path to the right help",
+          "lead": "Users need to quickly locate nearby ambulances and healthcare facilities, both for emergencies (e.g. accidents, heart attacks) and for scheduled medical visits (e.g. dialysis and routine check-ups). The platform needed to understand natural Indonesian language and provide the fastest path to appropriate medical assistance."
+        },
+        {
+          "step": "02 · Architecture / Solution",
+          "title": "AI triage plus geospatial search",
+          "paragraphs": [
+            "An AI-powered triage experience uses the Vercel AI SDK and OpenRouter to interpret user requests in natural Indonesian language.",
+            "Geospatial facility search with PostGIS and Google Maps lets users discover nearby ambulances and healthcare providers and contact them with a single tap.",
+            "Built as a Progressive Web App (PWA) for mobile-first accessibility."
+          ]
+        },
+        {
+          "step": "03 · Outcome",
+          "title": "An MVP within the hackathon timeframe",
+          "cards": [
+            {
+              "title": "Outcome",
+              "items": [
+                "Delivered a functional MVP within the hackathon timeframe.",
+                "Demonstrated rapid product development, AI integration, geospatial search, and end-to-end deployment.",
+                "Validated an AI-assisted approach to emergency medical access."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "multi-agent-llm-pipeline",
+    "category": "nda",
+    "catLabel": "AppSec · private",
+    "name": "Multi-agent LLM pipeline",
+    "title": "Multi-agent LLM pipeline — automated DAST findings validation",
+    "summary": "Raw findings from automated DAST scans still need someone to confirm each one. This service validates them automatically and in parallel with LLM agents, each probing only within its own vulnerability domain and under strict runtime limits.",
+    "tags": [
+      "Python",
+      "asyncio",
+      "FastAPI",
+      "Pydantic v2",
+      "LiteLLM",
+      "Playwright",
+      "pytest"
+    ],
+    "ndaNote": "Architecture summary — NDA redacted. Source, prompts, and target systems are confidential; agent design and guardrail trade-offs are open to discuss in interview.",
+    "page": {
+      "description": "Sanitized case study: a multi-agent LLM pipeline that validates automated DAST findings in parallel, with least-privilege tool allowlists and tiered runtime limits.",
+      "ogDescription": "Multi-agent LLM validation of DAST findings with least-privilege guardrails. Sanitized NDA case study by Khori Hutama.",
+      "role": "// case study · appsec · private — NDA",
+      "lead": "A sanitized summary of a service that validates automated DAST findings with parallel LLM specialist agents, each limited to its own vulnerability domain, tools, and runtime budget.",
+      "schema": {
+        "type": "CreativeWork"
+      },
+      "facts": [
+        [
+          "Type",
+          "Private system — NDA, sanitized summary"
+        ],
+        [
+          "Stack",
+          "Python (asyncio), FastAPI, Pydantic v2, LiteLLM, Playwright, aiosqlite, Docker, pytest"
+        ],
+        [
+          "Source",
+          "Confidential"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "Every finding needs confirmation",
+          "lead": "Raw findings from automated DAST scans still need someone to confirm each one before it can go into a report. The goal was a service that validates those findings automatically and in parallel with LLM agents, where every agent probes the target only within its own vulnerability domain and under strict runtime limits."
+        },
+        {
+          "step": "02 · Architecture / Solution",
+          "title": "Specialists in parallel, one reviewer",
+          "figure": "llm-pipeline",
+          "paragraphs": [
+            "An orchestrator groups raw findings by vulnerability category (CWE) and dispatches them in parallel to four specialist agents — Header, Transport, Injection, and Access — each running a custom BaseAgent tool-use loop: reason, call a tool, observe, repeat. An LLM reviewer agent then cross-validates the results, removes duplicates, and resolves conflicts between specialists.",
+            "Each specialist loads only its own domain skill context and an allowlist of tools (HTTP probing, Playwright DOM inspection, template scanning, fuzzing). Runtime limits are tiered: the LOW tier allows up to 20 iterations with a 120s timeout, while the HIGH tier caps runs at 12 iterations, a 180s timeout, and 2 requests per second, with a Safe Mode that strips destructive flags."
+          ]
+        },
+        {
+          "step": "03 · Security / Outcome",
+          "title": "Least privilege and graceful degradation",
+          "cards": [
+            {
+              "title": "Guardrails",
+              "items": [
+                "Per-domain skill context and a strict tool allowlist for every specialist.",
+                "Tiered iteration, timeout, and rate limits, with a Safe Mode that strips destructive flags.",
+                "Deterministic post-processing corrects finding IDs."
+              ]
+            },
+            {
+              "title": "Outcome",
+              "items": [
+                "Runs as an async FastAPI worker that keeps job state in aiosqlite and returns results through webhook callbacks.",
+                "Provider-agnostic LLM routing through LiteLLM, with separate specialist and reviewer models and token and cost tracking.",
+                "Transient errors retry three times with exponential backoff, auth and bad-request errors fail fast, and a deterministic fallback merge takes over if the reviewer model fails.",
+                "Unit and integration tests run on pytest and pytest-asyncio against fixture scan outputs."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "appsec-dashboard",
+    "category": "nda",
+    "catLabel": "AppSec · private",
+    "name": "Application security dashboard",
+    "title": "Application security dashboard",
+    "summary": "Security teams used several separate scanning tools with no single place to see findings. The platform aggregates those results and makes sure each team only sees what it is authorized to see.",
+    "tags": [
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "RabbitMQ",
+      "Docker",
+      "Kubernetes"
+    ],
+    "ndaNote": "Source unavailable due to employer confidentiality. Architecture and design decisions are open to discuss in interview.",
+    "page": {
+      "description": "Sanitized case study: contributing modules to an application security dashboard that aggregates findings from several scanning tools with role-based access.",
+      "ogDescription": "Aggregated security findings with role-based access. Sanitized NDA case study by Khori Hutama.",
+      "role": "// case study · appsec · private — NDA",
+      "lead": "A sanitized summary of my contribution to a platform that aggregates findings from several scanning tools and shows each team only what it is authorized to see.",
+      "schema": {
+        "type": "CreativeWork"
+      },
+      "facts": [
+        [
+          "Type",
+          "Private system — NDA, sanitized summary"
+        ],
+        [
+          "Stack",
+          "NestJS, PostgreSQL, Prisma, RabbitMQ, Docker, Kubernetes"
+        ],
+        [
+          "Scope",
+          "Selected modules, not the full backend"
+        ],
+        [
+          "Source",
+          "Unavailable due to employer confidentiality"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "Findings scattered across tools",
+          "lead": "Security teams used several separate scanning tools with no single place to see findings across them. The platform needed to aggregate those results in one place and make sure different teams only had access to what they were authorized to see."
+        },
+        {
+          "step": "02 · Contribution",
+          "title": "A handful of modules",
+          "paragraphs": [
+            "My contribution covered a handful of modules rather than the full backend: portions of the REST API, role-based authorization, and integration work with a few of the scanning services.",
+            "I also touched parts of the database schema, helped build out scan ingestion jobs, and developed several of the underlying security tools that feed into the aggregated results."
+          ]
+        },
+        {
+          "step": "03 · Outcome",
+          "title": "One aggregated view",
+          "cards": [
+            {
+              "title": "Outcome",
+              "items": [
+                "Contributed to a dashboard that gave security teams a clearer, aggregated view of findings across tools.",
+                "Role-based access and asynchronous processing helped keep it responsive."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "messaging-platform-migration",
+    "category": "nda",
+    "catLabel": "Backend · private",
+    "name": "Messaging platform migration",
+    "title": "Messaging platform migration",
+    "summary": "Moved the messaging backend off a third-party platform to Firebase Realtime Database for roughly 10,000 daily active users, preserving existing data with minimal service disruption.",
+    "tags": [
+      "NestJS",
+      "TypeScript",
+      "Python",
+      "Firebase Realtime DB",
+      "PostgreSQL"
+    ],
+    "ndaNote": "Source unavailable due to employer confidentiality. Architecture and design decisions are open to discuss in interview.",
+    "page": {
+      "description": "Sanitized case study: migrating a messaging backend to Firebase Realtime Database for roughly 10,000 daily active users with minimal disruption.",
+      "ogDescription": "A messaging backend migration for roughly 10,000 daily active users. Sanitized NDA case study by Khori Hutama.",
+      "role": "// case study · backend · private — NDA",
+      "lead": "A sanitized summary of moving a messaging backend to Firebase Realtime Database for roughly 10,000 daily active users with minimal service disruption.",
+      "schema": {
+        "type": "CreativeWork"
+      },
+      "facts": [
+        [
+          "Type",
+          "Private system — NDA, sanitized summary"
+        ],
+        [
+          "Stack",
+          "NestJS, TypeScript, Python, Firebase Realtime DB, PostgreSQL, Prisma, RabbitMQ, Docker, Kubernetes"
+        ],
+        [
+          "Scale",
+          "Roughly 10,000 daily active users"
+        ],
+        [
+          "Source",
+          "Unavailable due to employer confidentiality"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "A platform that no longer fit",
+          "lead": "The application depended on a third-party messaging platform that no longer met operational and product requirements. The migration needed to preserve existing user data while minimizing service disruption for approximately 10,000 daily active users."
+        },
+        {
+          "step": "02 · Contribution",
+          "title": "APIs, scripts, and compatibility",
+          "paragraphs": [
+            "I contributed to the backend migration by designing and implementing the APIs required to transition to Firebase Realtime Database.",
+            "To automate repetitive migration tasks, I developed Python scripts that handled bulk data processing and reduced manual effort during the migration process.",
+            "Throughout the rollout, I worked to maintain compatibility between the old and new systems to ensure a smooth transition."
+          ]
+        },
+        {
+          "step": "03 · Outcome",
+          "title": "Migrated with minimal disruption",
+          "cards": [
+            {
+              "title": "Outcome",
+              "items": [
+                "Migrated the messaging backend for roughly 10,000 daily active users with minimal service disruption.",
+                "Cut manual migration work through automated Python scripts.",
+                "Left a more flexible foundation for future messaging features."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "marketplace-accounting-integration",
+    "category": "nda",
+    "catLabel": "Backend · private",
+    "name": "Marketplace accounting integration",
+    "title": "Marketplace accounting integration",
+    "summary": "Part of a legacy-to-NestJS rewrite: kept high-volume accounting paths — customers, items, payments, sales orders, journal vouchers, freelancer payouts — running reliably while making them structured and maintainable.",
+    "tags": [
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Accurate Online API",
+      "OAuth 2.0"
+    ],
+    "ndaNote": "Source unavailable due to employer confidentiality. Migration approach, integration flow, and accounting mapping are open to discuss in interview.",
+    "page": {
+      "description": "Sanitized case study: rebuilding marketplace accounting modules in NestJS with Accurate Online integration, OAuth token refresh, retries, and callback-based workflow steps.",
+      "ogDescription": "Accounting integration rebuilt as focused NestJS services. Sanitized NDA case study by Khori Hutama.",
+      "role": "// case study · backend · private — NDA",
+      "lead": "A sanitized summary of rebuilding marketplace accounting modules as focused NestJS services during a legacy-to-NestJS rewrite.",
+      "schema": {
+        "type": "CreativeWork"
+      },
+      "facts": [
+        [
+          "Type",
+          "Private system — NDA, sanitized summary"
+        ],
+        [
+          "Stack",
+          "NestJS, TypeScript, Prisma, PostgreSQL, Docker, Accurate Online API, OAuth 2.0, REST API"
+        ],
+        [
+          "Context",
+          "Legacy system rewrite"
+        ],
+        [
+          "Source",
+          "Unavailable due to employer confidentiality"
+        ]
+      ],
+      "sections": [
+        {
+          "step": "01 · Problem",
+          "title": "Keep transactions flowing during a rewrite",
+          "lead": "The application was being rewritten from an existing legacy codebase into NestJS. As part of that broader rewrite, the accounting integration needed to keep several high-volume transaction paths running reliably — customer creation, item synchronization, payments, closed workspaces, sales orders, journal vouchers, and freelancer payouts — without disrupting core business operations, while becoming more structured and maintainable."
+        },
+        {
+          "step": "02 · Contribution",
+          "title": "Focused services for each accounting step",
+          "paragraphs": [
+            "I contributed to rebuilding the report-service accounting modules in NestJS, restructuring the integration into focused services for customer setup, item synchronization, journal entry generation, and workflow callbacks.",
+            "The implementation connected marketplace data with Accurate Online through OAuth token refresh and database sessions, generating sales orders, down payments, receipts, and journal vouchers, and processing freelancer payout entries.",
+            "Asynchronous forwarding, retry configuration, callback-based workflow steps, and request-response logging supported reliable processing across these dependent accounting operations."
+          ]
+        },
+        {
+          "step": "03 · Outcome",
+          "title": "Modular and traceable",
+          "cards": [
+            {
+              "title": "Outcome",
+              "items": [
+                "Rebuilt the module into a modular, service-oriented NestJS backend.",
+                "Kept marketplace payments, workspaces, and freelancer payouts reliably connected to Accurate Online.",
+                "Improved maintainability, workflow organization, and transaction traceability for future reporting needs."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kelana",
+    "category": "oss",
+    "catLabel": "Open source · API",
+    "name": "Kelana",
+    "title": "kelana-api · kelana-web",
+    "summary": "Kelana travel booking: Go/Gin API with Redis seat locks, encrypted documents, and mock payments, plus a React + TanStack mobile-first PWA.",
+    "tags": [
+      "Go",
+      "Gin",
+      "Redis",
+      "React"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "kelana-api",
+          "url": "https://github.com/khorihutama/kelana-api"
+        },
+        {
+          "label": "kelana-web",
+          "url": "https://github.com/khorihutama/kelana-web"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hadir",
+    "category": "oss",
+    "catLabel": "Open source · API",
+    "name": "Hadir",
+    "title": "hadir",
+    "summary": "Remote-work attendance system: NestJS microservices behind one API gateway, with RabbitMQ audit logs, MongoDB, and Socket.IO admin notifications.",
+    "tags": [
+      "NestJS",
+      "RabbitMQ",
+      "MongoDB",
+      "Socket.IO"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "hadir",
+          "url": "https://github.com/khorihutama/hadir"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "rukun",
+    "category": "oss",
+    "catLabel": "Open source",
+    "name": "rukun",
+    "title": "rukun",
+    "summary": "Permission-first AI assistant for RT administration; Tencent Cloud Hackathon 2026.",
+    "tags": [],
+    "links": {
+      "repos": [
+        {
+          "label": "rukun",
+          "url": "https://github.com/khorihutama/rukun"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "viewfinder-go",
+    "category": "oss",
+    "catLabel": "Open source",
+    "name": "viewfinder-go",
+    "title": "viewfinder-go",
+    "summary": "Windows capture-card viewer in Go with D3D11 rendering and ADB input forwarding to Android/DeX.",
+    "tags": [
+      "Go",
+      "D3D11",
+      "ADB"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "viewfinder-go",
+          "url": "https://github.com/khorihutama/viewfinder-go"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kasir-api",
+    "category": "oss",
+    "catLabel": "Open source · API",
+    "name": "kasir-api",
+    "title": "kasir-api",
+    "summary": "Go REST API for products and categories.",
+    "tags": [
+      "Go",
+      "REST"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "kasir-api",
+          "url": "https://github.com/khorihutama/kasir-api"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "wa-chatnow",
+    "category": "oss",
+    "catLabel": "Open source · API",
+    "name": "wa-chatnow",
+    "title": "wa-chatnow",
+    "summary": "Small JavaScript API for starting WhatsApp chats without saving a number.",
+    "tags": [
+      "JavaScript"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "wa-chatnow",
+          "url": "https://github.com/khorihutama/wa-chatnow"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "medical-center",
+    "category": "oss",
+    "catLabel": "Open source",
+    "name": "medicalCenter",
+    "title": "medicalCenter",
+    "summary": "PHP e-prescribing app.",
+    "tags": [
+      "PHP"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "medicalCenter",
+          "url": "https://github.com/khorihutama/medicalCenter"
+        }
+      ]
+    }
+  }
+]

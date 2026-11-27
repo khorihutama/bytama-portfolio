@@ -1,0 +1,85 @@
+{
+  "fetchedAt": "2026-11-27",
+  "source": "https://blog.bytama.my.id/rss.xml",
+  "total": 13,
+  "items": [
+    {
+      "title": "Shrink Docker Desktop's virtual disk on Windows",
+      "link": "https://blog.bytama.my.id/shrink-docker-desktop-vhdx-on-windows/",
+      "description": "A 92 GB vhdx, an Optimize-VHD call that fails with ResourceBusy, and what actually frees the space back to Windows.",
+      "published": "2026-11-26T01:00:00.000Z"
+    },
+    {
+      "title": "Install Go and put it on the PATH",
+      "link": "https://blog.bytama.my.id/install-go-and-add-it-to-path/",
+      "description": "Extract the tarball to /usr/local, then make GOROOT, GOPATH, and PATH survive a new shell.",
+      "published": "2026-11-23T01:00:00.000Z"
+    },
+    {
+      "title": "Count and order by a related table in Sequelize",
+      "link": "https://blog.bytama.my.id/count-and-order-by-a-related-table-in-sequelize/",
+      "description": "A correlated subquery in attributes, then order by its alias — the quotes around that alias are what the query lives or dies by, not the cast.",
+      "published": "2026-11-20T01:00:00.000Z"
+    },
+    {
+      "title": "Change a Postgres enum used by Sequelize",
+      "link": "https://blog.bytama.my.id/change-a-postgres-enum-in-sequelize/",
+      "description": "Adding a value is one statement. Removing or reordering values means rebuilding the type, and the table with it — and Sequelize's changeColumn will not tell you it did nothing.",
+      "published": "2024-06-11T02:00:00.000Z"
+    },
+    {
+      "title": "Merge two arrays of objects by key",
+      "link": "https://blog.bytama.my.id/merge-arrays-of-objects-by-key/",
+      "description": "Index one side into a Map, then merge by id. The version that matches on array position only works by luck.",
+      "published": "2024-02-19T02:00:00.000Z"
+    },
+    {
+      "title": "Rename a Python virtualenv",
+      "link": "https://blog.bytama.my.id/rename-a-python-virtualenv/",
+      "description": "virtualenv does not support renaming. Recreating it is faster and safer than editing paths by hand.",
+      "published": "2023-10-02T02:00:00.000Z"
+    },
+    {
+      "title": "Normalize CRLF to LF in a Git repository",
+      "link": "https://blog.bytama.my.id/normalize-crlf-to-lf-in-git/",
+      "description": "The popular rm --cached and reset --hard recipe changes nothing. gitattributes plus git add --renormalize does, and the index is what proves it.",
+      "published": "2023-08-14T02:00:00.000Z"
+    },
+    {
+      "title": "Find and kill the process holding a Windows port",
+      "link": "https://blog.bytama.my.id/find-and-kill-a-process-on-a-windows-port/",
+      "description": "netstat gives you the PID, taskkill ends it. The PowerShell equivalents are shorter.",
+      "published": "2023-05-22T02:00:00.000Z"
+    },
+    {
+      "title": "Reset a Postgres sequence",
+      "link": "https://blog.bytama.my.id/reset-a-postgres-sequence/",
+      "description": "One ALTER SEQUENCE fixes the \"duplicate key\" failures that follow a manual data import.",
+      "published": "2023-03-09T02:00:00.000Z"
+    },
+    {
+      "title": "Move a WSL 2 distribution to another drive",
+      "link": "https://blog.bytama.my.id/move-wsl2-to-another-drive/",
+      "description": "Export, unregister, import — and restore the default user, which the import quietly resets to root.",
+      "published": "2023-01-17T02:00:00.000Z"
+    },
+    {
+      "title": "SSH keys for a non-root user",
+      "link": "https://blog.bytama.my.id/ssh-keys-for-a-non-root-user/",
+      "description": "Generate a key, install it for a regular account, prove it works, then turn passwords off.",
+      "published": "2022-12-05T02:00:00.000Z"
+    },
+    {
+      "title": "Enable password login for SSH on a VPS",
+      "link": "https://blog.bytama.my.id/enable-ssh-password-login-on-a-vps/",
+      "description": "Some images ship key-only SSH. Here is how to switch password authentication back on without locking yourself out.",
+      "published": "2022-11-21T02:00:00.000Z"
+    },
+    {
+      "title": "Create a non-root user on a fresh Ubuntu server",
+      "link": "https://blog.bytama.my.id/create-non-root-user-on-ubuntu/",
+      "description": "Add a sudo user, prove the login and the sudo grant work, install the key, and only then close root. Every step below was run on Ubuntu 24.04.",
+      "published": "2022-11-08T02:00:00.000Z"
+    }
+  ]
+}
