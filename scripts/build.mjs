@@ -59,8 +59,9 @@ export async function loadFeed({ site, snapshotPath, offline, rssUrl, now, log }
   try {
     const items = await fetchRss(url, site.rss.timeoutMs);
     const next = { fetchedAt: isoDay(now), source: site.rss.url, total: items.length, items };
-    if (JSON.stringify(next) !== JSON.stringify(snapshot)) await writeFile(snapshotPath, `${JSON.stringify(next, null, 2)}\n`);
-    log(`feed: fetched ${items.length} posts from ${url}; snapshot updated`);
+    const changed = JSON.stringify(next) !== JSON.stringify(snapshot);
+    if (changed) await writeFile(snapshotPath, `${JSON.stringify(next, null, 2)}\n`);
+    log(`feed: fetched ${items.length} posts from ${url}; snapshot ${changed ? 'updated' : 'unchanged'}`);
     return { items, total: items.length, date: next.fetchedAt, stale: false };
   } catch (err) {
     return fromSnapshot(`fetch failed: ${err.message}`);
