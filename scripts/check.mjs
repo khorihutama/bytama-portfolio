@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './build.mjs';
 import { pngSize } from './lib/png.mjs';
-import { FORBIDDEN, OLD_BRAND, JS_BUDGET, HOME_BUDGET, BOT_TRAILERS } from './lib/rules.mjs';
+import { FORBIDDEN, OLD_BRAND, JS_BUDGET, HOME_BUDGET, BOT_TRAILERS, PRIVATE } from './lib/rules.mjs';
 import { parseHeaders } from './serve.mjs';
 
 /** JSON with // line comments (as used in wrangler.jsonc). */
@@ -45,7 +45,7 @@ export async function check({ root = ROOT, dist = join(root, 'dist'), git = true
   const read = async (r) => readFile(join(dist, r));
 
   // ---------- required files ----------
-  for (const r of ['index.html', '404.html', 'og.png', '_headers', 'robots.txt', 'sitemap.xml', 'favicon.svg']) {
+  for (const r of ['index.html', 'resume/index.html', '404.html', 'og.png', '_headers', 'robots.txt', 'sitemap.xml', 'favicon.svg']) {
     if (!existsSync(join(dist, r))) fail(`missing dist/${r}`);
   }
   if (existsSync(join(dist, 'og.png'))) {
@@ -192,7 +192,7 @@ export async function check({ root = ROOT, dist = join(root, 'dist'), git = true
   if (JSON.stringify(built) !== JSON.stringify(withPage)) fail(`case-study pages ${built.join(',')} != projects with page ${withPage.join(',')}`);
   const sitemap = existsSync(join(dist, 'sitemap.xml')) ? (await read('sitemap.xml')).toString() : '';
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-  const expectLocs = [`${origin}/`, ...withPage.map((s) => `${origin}/projects/${s}/`)].sort();
+  const expectLocs = [`${origin}/`, `${origin}/resume/`, ...withPage.map((s) => `${origin}/projects/${s}/`)].sort();
   if (JSON.stringify(locs) !== JSON.stringify(expectLocs)) fail(`sitemap has ${locs.length} URLs, expected ${expectLocs.length} (${expectLocs.join(', ')})`);
 
   // feed: stale notice must date the snapshot and link to the blog
@@ -200,6 +200,15 @@ export async function check({ root = ROOT, dist = join(root, 'dist'), git = true
   if (stale && !(/<time datetime="\d{4}-\d{2}-\d{2}">/.test(stale) && stale.includes(`href="${site.person.blog}"`))) fail('#feed-stale must show the snapshot date and link to the blog');
   const posts = (home.match(/<article class="card post">/g) || []).length;
   if (posts < 3 || posts > 5) fail(`writing shows ${posts} posts, expected 3–5`);
+
+  // ---------- private details (phone, personal email, Drive links, retired vendor name) ----------
+  const privateTargets = [...(await walk(join(root, 'src', 'data'))), ...files.filter((f) => /\.(html|json|xml|txt|css|js|svg)$|_headers$/.test(f))];
+  for (const f of privateTargets) {
+    const text = (await readFile(f)).toString('utf8');
+    for (const { what, re } of PRIVATE) if (re.test(text)) fail(`${what} found in ${toPosix(relative(root, f))}`);
+  }
+  const resumeHtml = pages['resume/index.html'] || '';
+  if (resumeHtml && !/<button[^>]*\sdata-print[\s>]/.test(resumeHtml)) fail('resume/index.html has no [data-print] button');
 
   // ---------- banned strings ----------
   const scanTargets = [dist, join(root, 'src'), join(root, 'scripts'), join(root, 'test'), join(root, 'README.md'), join(root, 'package.json')];

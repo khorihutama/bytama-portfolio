@@ -9,7 +9,7 @@ import { existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { homePage, projectPage, notFoundPage, THEME_SCRIPT, FONTS, pageUrl } from './lib/templates.mjs';
+import { homePage, projectPage, resumePage, notFoundPage, THEME_SCRIPT, FONTS, pageUrl } from './lib/templates.mjs';
 import { fetchRss } from './lib/rss.mjs';
 import { jsonHtml } from './lib/json-html.mjs';
 import { isoDay } from './lib/html.mjs';
@@ -44,6 +44,17 @@ export function validate(site, projects) {
   if (cats[0] !== 'all' || CATEGORIES.some((c) => !cats.includes(c))) errors.push('site.categories must be all + live, nda, oss');
   if (site.nav.length !== 8) errors.push('site.nav must list the 8 sections in DOM order');
   if (errors.length) throw new Error(`Invalid data:\n  - ${errors.join('\n  - ')}`);
+}
+
+/** The resume is public: required sections only, and every project must exist in projects.json. */
+export function validateResume(r, projects) {
+  const errors = [];
+  for (const k of ['name', 'alternateName', 'role', 'headline', 'updated', 'page', 'summary', 'experience', 'skills', 'projects', 'education', 'certifications', 'languages']) {
+    if (!r?.[k] || (Array.isArray(r[k]) && !r[k].length)) errors.push(`resume.${k} missing`);
+  }
+  for (const x of r?.projects || []) if (!projects.some((p) => p.slug === x.slug)) errors.push(`resume project "${x.slug}" is not in projects.json`);
+  for (const x of r?.experience || []) for (const k of ['title', 'org', 'location', 'start', 'end', 'bullets']) if (!x[k]) errors.push(`resume.experience ${x.org || '?'}: ${k} missing`);
+  if (errors.length) throw new Error(`Invalid resume data:\n  - ${errors.join('\n  - ')}`);
 }
 
 /** Load the blog feed. Never throws: a failed fetch falls back to the dated snapshot. */
@@ -126,6 +137,8 @@ export async function build(opts = {}) {
   const site = await readJson(join(src, 'data', 'site.json'));
   const projects = await readJson(join(src, 'data', 'projects.json'));
   validate(site, projects);
+  const resume = await readJson(join(src, 'data', 'resume.json'));
+  validateResume(resume, projects);
   const feed = await loadFeed({ site, snapshotPath: join(src, 'data', 'rss-snapshot.json'), offline, rssUrl: opts.rssUrl ?? process.env.RSS_URL, now, log });
   const model = deriveModel(site, projects, feed);
 
@@ -150,20 +163,21 @@ export async function build(opts = {}) {
   const write = async (rel, html) => { await mkdir(dirname(join(out, rel)), { recursive: true }); await writeFile(join(out, rel), html); };
   await write('index.html', homePage({ site, assets, model, feed }));
   for (const p of model.pages) await write(`projects/${p.slug}/index.html`, projectPage({ site, assets, project: p, figures }));
+  await write('resume/index.html', resumePage({ site, assets, resume, projects }));
   await write('404.html', notFoundPage({ site, assets }));
 
-  const urls = [`${site.origin}/`, ...model.pages.map((p) => pageUrl(site, p.slug))];
+  const urls = [`${site.origin}/`, `${site.origin}/resume/`, ...model.pages.map((p) => pageUrl(site, p.slug))];
   await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   await write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
   const scriptHash = sha(THEME_SCRIPT, 'base64');
   await write('_headers', headersFile([scriptHash]));
 
   const summary = {
-    projects: model.counts, pages: 1 + model.pages.length + 1, caseStudies: model.pages.map((p) => p.slug),
+    projects: model.counts, pages: 1 + 1 + model.pages.length + 1, caseStudies: model.pages.map((p) => p.slug),
     sitemapUrls: urls.length, feed: { stale: feed.stale, date: feed.date, shown: Math.min(site.rss.show, feed.items.length), total: feed.total },
     scriptHash, assets,
   };
-  log(`build: ${summary.pages} pages (home, ${model.pages.length} case studies, 404) · projects all=${model.counts.all} live=${model.counts.live} nda=${model.counts.nda} oss=${model.counts.oss} · sitemap ${urls.length} URLs`);
+  log(`build: ${summary.pages} pages (home, resume, ${model.pages.length} case studies, 404) · projects all=${model.counts.all} live=${model.counts.live} nda=${model.counts.nda} oss=${model.counts.oss} · sitemap ${urls.length} URLs`);
   log(`build: writing ${summary.feed.shown} of ${summary.feed.total} posts (${feed.stale ? 'snapshot' : 'live'} ${feed.date}) · CSP script hash sha256-${scriptHash}`);
   log(`build: output ${out}`);
   return summary;

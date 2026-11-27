@@ -132,6 +132,12 @@
     });
   }
 
+  /* resume: Print / Save PDF (no inline handlers, CSP-safe) */
+  $$('[data-print]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () { window.print(); });
+  });
+
   /* scroll spy on the endpoint nav (thin band so tall sections do not stall) */
   var links = $$('.ep[href^="#"]');
   if ('IntersectionObserver' in window && links.length) {

@@ -49,7 +49,7 @@ test('adding one live project to projects.json updates cards, counts, metric, pl
     assert.ok(existsSync(join(box.dist, 'projects/example-live-app/index.html')));
     const sitemap = await read(join(box.dist, 'sitemap.xml'));
     assert.match(sitemap, /<loc>https:\/\/bytama\.my\.id\/projects\/example-live-app\/<\/loc>/);
-    assert.equal((sitemap.match(/<loc>/g) || []).length, projects.filter((p) => p.page).length + 1);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, projects.filter((p) => p.page).length + 2); // home + resume + case studies
     assert.deepEqual((await check({ root: box.root, dist: box.dist, git: false })).errors, []);
   } finally { await box.cleanup(); }
 });

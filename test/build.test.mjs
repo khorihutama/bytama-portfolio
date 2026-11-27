@@ -75,7 +75,7 @@ test('build output has the expected files and pages', async () => {
   const box = await sandbox();
   try {
     await buildIn(box);
-    for (const f of ['index.html', '404.html', 'og.png', '_headers', 'robots.txt', 'sitemap.xml', 'favicon.svg']) {
+    for (const f of ['index.html', 'resume/index.html', '404.html', 'og.png', '_headers', 'robots.txt', 'sitemap.xml', 'favicon.svg']) {
       assert.ok(existsSync(join(box.dist, f)), f);
     }
     const headers = await read(join(box.dist, '_headers'));

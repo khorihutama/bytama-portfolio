@@ -17,7 +17,7 @@ const personRef = (site) => ({ '@type': 'Person', name: site.name, url: `${site.
 
 // ---------- shared layout ----------
 
-function layout({ site, assets, title, description, path, ogType, ogTitle, ogDescription, ld, header, nav, body, footer }) {
+function layout({ site, assets, title, description, path, ogType, ogTitle, ogDescription, ld, header, nav, body, footer, mainClass = '' }) {
   const url = site.origin + path;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -60,7 +60,7 @@ ${header}
 
 ${nav}
 
-<main id="main" class="wrap">
+<main id="main" class="wrap${mainClass ? ` ${mainClass}` : ''}">
 ${body}
 </main>
 
@@ -394,6 +394,101 @@ ${pg.facts.map(([k, v]) => `    <div><dt>${esc(k)}</dt><dd>${inline(v)}</dd></di
     ogTitle: p.title, ogDescription: pg.ogDescription, ld, header: `    ${THEME_BTN}`, nav,
     body: [intro, ...sections].join('\n\n'),
     footer: `<a href="/">home</a> · <a href="${esc(site.person.blog)}">blog</a> · <a href="${esc(site.person.github)}" rel="me noopener">github</a>`,
+  });
+}
+
+// ---------- resume ----------
+
+const cvItem = (title, meta, bullets, extra = '') => `  <article class="cv-item">
+    <div class="cv-item-head"><h3>${title}</h3><p class="cv-meta">${esc(meta)}</p></div>${bullets?.length ? `
+    <ul class="log">
+${bullets.map((b) => `      <li>${inline(b)}</li>`).join('\n')}
+    </ul>` : ''}${extra}
+  </article>`;
+
+const cvSection = (id, title, inner) => `<section aria-labelledby="h-${id}">
+  <h2 id="h-${id}">${esc(title)}</h2>
+${inner}
+</section>`;
+
+/** ATS-friendly resume: plain headings and lists, printable as A4. Project links come from projects.json. */
+export function resumePage({ site, assets, resume: r, projects }) {
+  const path = '/resume/', url = site.origin + path, p = site.person;
+  const contacts = [
+    ['email', `mailto:${p.email}`, p.email],
+    ['web', `${site.origin}/`, bareUrl(`${site.origin}/`)],
+    ['github', p.github, bareUrl(p.github)],
+    ['linkedin', p.linkedin, bareUrl(p.linkedin)],
+    ['blog', p.blog, bareUrl(p.blog)],
+  ];
+  const projectLinks = (slug) => {
+    const pr = projects.find((x) => x.slug === slug);
+    const links = [];
+    if (pr.links?.live) links.push(pr.links.live);
+    if (pr.links?.github) links.push(pr.links.github);
+    for (const repo of pr.links?.repos || []) links.push(repo.url);
+    if (pr.page) links.push(`${site.origin}/projects/${pr.slug}/`);
+    return `\n    <p class="cv-links">${links.map((u) => `<a href="${esc(u)}"${u.startsWith(site.origin) ? '' : ' rel="noopener"'}>${esc(bareUrl(u))}</a>`).join(' · ')}</p>`;
+  };
+
+  const head = `<section class="cv-head" aria-labelledby="h1">
+  ${eyebrow('GET', '/resume', '200 OK')}
+  <span class="role">// resume · updated ${humanDate(r.updated)}</span>
+  <h1 id="h1">${esc(r.name)}</h1>
+  <p class="cv-sub">${esc(r.alternateName)} · ${esc(r.role)}</p>
+  <p class="cv-headline">${esc(r.headline)}</p>
+  <ul class="cv-contact">
+${contacts.map(([k, href, label]) => `    <li><span class="cv-k">${k}</span> <a href="${esc(href)}"${k === 'email' || href.startsWith(site.origin) ? '' : ' rel="me noopener"'}>${esc(label)}</a></li>`).join('\n')}
+  </ul>
+  <div class="actions cv-actions">
+    <button class="btn primary" type="button" data-print hidden>Print / Save PDF</button>
+    <a class="btn" href="/">← ${esc(site.brand)}</a>
+    <a class="btn" href="/#projects">Projects</a>
+  </div>
+</section>`;
+
+  const body = [
+    head,
+    cvSection('summary', 'Summary', `  <p class="lead">${inline(r.summary)}</p>`),
+    cvSection('experience', 'Experience', r.experience.map((x) =>
+      cvItem(`${esc(x.title)} — ${esc(x.org)}`, `${x.start} – ${x.end} · ${x.location}`, x.bullets)).join('\n')),
+    cvSection('skills', 'Skills', `  <dl class="cv-skills">
+${r.skills.map((g) => `    <div><dt>${esc(g.group)}</dt><dd>${g.items.map(esc).join(', ')}</dd></div>`).join('\n')}
+  </dl>`),
+    cvSection('projects', 'Projects', r.projects.map((x) => cvItem(esc(x.name), x.meta, x.bullets, projectLinks(x.slug))).join('\n')),
+    cvSection('education', 'Education', r.education.map((x) => cvItem(esc(x.school), `${x.degree} · ${x.start} – ${x.end}`, [])).join('\n')),
+    cvSection('certifications', 'Certifications', `  <ul class="log">
+${r.certifications.map((c) => `    <li>${esc(c.issuer)} — ${esc(c.name)} (${esc(c.date)})</li>`).join('\n')}
+  </ul>`),
+    cvSection('languages', 'Languages', `  <ul class="log">
+${r.languages.map((l) => `    <li>${esc(l.name)} — ${esc(l.level)}</li>`).join('\n')}
+  </ul>`),
+  ].join('\n\n');
+
+  const person = {
+    '@type': 'Person', name: r.name, alternateName: r.alternateName, jobTitle: r.role, url: `${site.origin}/`,
+    email: `mailto:${p.email}`, sameAs: [p.github, p.linkedin, p.blog],
+    alumniOf: r.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
+    knowsAbout: r.skills.flatMap((g) => g.items).slice(0, 20),
+  };
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'ProfilePage', name: r.page.title, url, dateModified: r.updated, mainEntity: person },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.brand, item: `${site.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Resume', item: url },
+    ] },
+  ] };
+  const nav = `<nav class="endpoints" aria-label="Breadcrumb">
+  <ul class="ep-list">
+    <li><a class="ep" href="/"><span class="verb">GET</span>← /</a></li>
+    <li><a class="ep" aria-current="page" href="${path}"><span class="verb">GET</span>/resume</a></li>
+  </ul>
+</nav>`;
+  return layout({
+    site, assets, title: r.page.title, description: r.page.description, path, ogType: 'profile',
+    ogTitle: `${r.name} — ${r.role}`, ogDescription: r.page.ogDescription, ld, header: `    ${THEME_BTN}`, nav, body,
+    mainClass: 'cv',
+    footer: `<a href="/">home</a> · <a href="${esc(p.blog)}">blog</a> · <a href="${esc(p.github)}" rel="me noopener">github</a>`,
   });
 }
 

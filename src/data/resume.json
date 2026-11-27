@@ -1,0 +1,117 @@
+{
+  "name": "Bukhori Abdul Aziz Hutama",
+  "alternateName": "Khori Hutama",
+  "role": "Backend Engineer & AppSec Practitioner",
+  "headline": "NestJS · Go · PostgreSQL · Kubernetes · Application security",
+  "updated": "2026-11-19",
+  "page": {
+    "title": "Resume — Bukhori Abdul Aziz Hutama (Khori Hutama) · Backend Engineer & AppSec Practitioner",
+    "description": "Resume of Bukhori Abdul Aziz Hutama (Khori Hutama), Backend Engineer & AppSec Practitioner: NestJS, Go, PostgreSQL, Kubernetes, and application security.",
+    "ogDescription": "Backend Engineer & AppSec Practitioner — experience, skills, projects, and education. Printable as A4."
+  },
+  "summary": "Backend Engineer with 5+ years designing and building backend systems in NestJS, TypeScript, Go (Gin), Python, PostgreSQL, Redis, Prisma, RabbitMQ, and Kubernetes. Develops RESTful and GraphQL APIs and distributed services for production applications with over 10,000 daily active users, plus event-driven workflows with verified concurrency control. Strong background in application security and secure software engineering.",
+  "experience": [
+    {
+      "title": "Engineer (Cybersecurity)",
+      "org": "Xcidic",
+      "location": "Remote",
+      "start": "Sep 2023",
+      "end": "Present",
+      "bullets": [
+        "Built an Application Security Dashboard using NestJS, PostgreSQL, and Prisma, designing backend APIs, schedulers, and asynchronous workflows to automate vulnerability management across 15+ security engagements.",
+        "Developed REST APIs integrating SAST, DAST, ASM, and SCA platforms with centralized vulnerability tracking and risk scoring.",
+        "Designed backend services for report generation, task scheduling, and data aggregation to improve assessment efficiency and operational visibility.",
+        "Developed Python automation scripts for network scanning, IoT communication analysis, and other repetitive operational tasks.",
+        "Built and integrated a multi-agent LLM pipeline that automated validation and deduplication of DAST findings using parallel specialist agents and an LLM reviewer.",
+        "Performed manual and automated application security assessments on production web applications and APIs, identifying and validating 100+ vulnerabilities.",
+        "Produced technical security reports with CVSS scoring and collaborated with development teams to implement secure coding practices and remediate vulnerabilities."
+      ]
+    },
+    {
+      "title": "Software Developer",
+      "org": "Xcidic",
+      "location": "Remote",
+      "start": "Sep 2021",
+      "end": "Sep 2023",
+      "bullets": [
+        "Developed scalable RESTful and GraphQL APIs using NestJS, TypeScript, PostgreSQL, and Prisma.",
+        "Designed integrations with Midtrans, Xendit, Firebase, and third-party APIs, implementing JWT authentication, RBAC authorization, request validation, and robust error handling.",
+        "Built asynchronous backend services using RabbitMQ and Firebase Realtime Database to support event-driven architecture.",
+        "Migrated messaging infrastructure supporting approximately 10,000 daily active users from a third-party messaging platform to Firebase Realtime Database, reducing operational costs while improving reliability.",
+        "Managed Dockerized applications and Kubernetes deployments, monitoring production services and ensuring high availability.",
+        "Optimized backend performance and collaborated with cross-functional teams to design scalable application architecture."
+      ]
+    },
+    {
+      "title": "Full-stack Developer",
+      "org": "Widya Imersif Teknologi",
+      "location": "Yogyakarta, Indonesia",
+      "start": "Aug 2020",
+      "end": "Aug 2021",
+      "bullets": [
+        "Developed and maintained the company's profile website using Vue.js.",
+        "Developed RESTful APIs using CodeIgniter and Express.js to integrate HRIS with facial recognition and thermal imaging devices.",
+        "Implemented basic WebRTC video room functionality for real-time communication."
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Languages", "items": ["TypeScript", "JavaScript", "PHP", "Python", "Go"] },
+    { "group": "Backend", "items": ["NestJS", "Express.js", "Gin"] },
+    { "group": "Database & ORM", "items": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma ORM", "Firebase Realtime Database"] },
+    { "group": "Messaging & Event Processing", "items": ["RabbitMQ"] },
+    { "group": "Cloud & DevOps", "items": ["Docker", "Kubernetes", "Linux"] },
+    { "group": "API & Tools", "items": ["RESTful APIs", "GraphQL", "Swagger/OpenAPI", "JWT", "Git", "Postman"] },
+    { "group": "Security", "items": ["Application Security", "OWASP Top 10"] }
+  ],
+  "projects": [
+    {
+      "slug": "kelana",
+      "name": "Kelana — travel reservation and booking backend",
+      "meta": "Go 1.25 · Gin · PostgreSQL 17 · Redis 7",
+      "bullets": [
+        "Held seats atomically in Redis with a Lua script (900 s TTL, 1800 s safety TTL, 30 s sweeper): no oversell in a 100-goroutine test against a quota of 5 (5 succeeded, 95 rejected).",
+        "Authentication: email OTP, JWT access tokens, and refresh-token rotation with reuse detection that revokes the whole session family.",
+        "Idempotent VA/QRIS mock webhooks, HMAC-signed and keyed on provider + event id: 20 parallel deliveries applied once.",
+        "Hardened and verified: Redis rate limiting, CORS allowlist, security headers, OpenAPI 3.1 (29 paths), GitHub Actions CI, 51 tests (33 unit + 18 integration), k6 p95 58.56 ms at 343 RPS locally."
+      ]
+    },
+    {
+      "slug": "tumbuh-kembang",
+      "name": "TumbuhKembang — child development screening",
+      "meta": "HTML · CSS · JavaScript · GitHub Pages · Live",
+      "bullets": [
+        "Static, mobile-first screening aid with 108 representative Denver II milestones across four sectors, each with 25th–90th percentile ages.",
+        "Simplified Denver II scoring with corrected age for premature births; no account, backend, or database, and nothing is sent to a server."
+      ]
+    },
+    {
+      "slug": "gaji-art",
+      "name": "GajiART — payroll & cash-advance calculator",
+      "meta": "React · TypeScript · Vite · TanStack · Zod · Live",
+      "bullets": [
+        "Accrues a household assistant's pay per calendar day and carries cash advances forward as debt into the next month's opening balance.",
+        "Runs entirely in the browser with localStorage and validated JSON export/import; the salary engine is covered by Vitest unit tests."
+      ]
+    },
+    {
+      "slug": "viewfinder-go",
+      "name": "Viewfinder — Windows capture card viewer",
+      "meta": "Go · Direct3D 11 · ADB · In development",
+      "bullets": [
+        "Developing a Windows application in Go to display video capture card input using Direct3D 11 and NV12 rendering.",
+        "Exploring Android device input forwarding through ADB integration."
+      ]
+    }
+  ],
+  "education": [
+    { "school": "Universitas Sebelas Maret, Indonesia", "degree": "Bachelor of Computer Science", "start": "2015", "end": "2019" }
+  ],
+  "certifications": [
+    { "name": "ACA Cloud Security Certification", "issuer": "Alibaba Cloud", "date": "Oct 2024" }
+  ],
+  "languages": [
+    { "name": "Indonesian", "level": "Native" },
+    { "name": "English", "level": "Professional Working Proficiency" }
+  ]
+}

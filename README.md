@@ -28,6 +28,7 @@ Typical loop: `npm run build && npm run check && npm run serve`.
 src/
   data/site.json          identity, sections, metrics, playground samples, architecture diagram
   data/projects.json      every project: category, card text, links, and case-study content
+  data/resume.json        resume content for /resume/ (public details only)
   data/rss-snapshot.json  last successful read of the blog feed (dated)
   figures/*.svg           diagrams used by case-study pages (no inline styles)
   assets/                 site.css, site.js, self-hosted WOFF2 fonts
@@ -49,11 +50,18 @@ dist/                     build output (git-ignored)
 - the project cards and the `ALL / LIVE APPS / APPSEC / NDA / OPEN SOURCE / API` filter counts
 - the hero metric "Live apps" and the playground sample `GET /projects?status=live`
 - one case-study page at `/projects/<slug>/` for every entry that has a `page` object
-- `sitemap.xml` (home plus every case-study page)
+- `sitemap.xml` (home, `/resume/`, and every case-study page)
+- the project links on `/resume/` (the resume lists projects by `slug`)
 
 To add a project, add one entry and rebuild. Nothing else needs editing. `npm run check` fails if the HTML and the data disagree, and `npm test` covers the add-a-project case.
 
 Categories are `live`, `nda`, and `oss`. NDA entries must not link to code or deployments, and their case studies stay at the sanitized summary level.
+
+## Resume
+
+`/resume/` is built from `src/data/resume.json`, with contact links from `site.json`. It is plain, ATS-friendly HTML. The **Print / Save PDF** button (wired in `site.js`, no inline handlers) opens the browser print dialog. The print stylesheet lays the page out on A4 with a white background and hides navigation and buttons.
+
+The resume carries public contact details only. `npm run check` fails if `src/data/` or `dist/` contains a phone number, a personal Gmail address, a Google Drive link, or a link placeholder.
 
 ## Blog feed and snapshot fallback
 
