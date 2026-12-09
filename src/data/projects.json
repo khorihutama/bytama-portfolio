@@ -16,6 +16,21 @@
       "live": "https://khorihutama.github.io/tumbuh-kembang/",
       "github": "https://github.com/khorihutama/tumbuh-kembang"
     },
+    "matrix": {
+      "domain": "Web app · child health screening",
+      "proof": [
+        {
+          "label": "Live demo",
+          "url": "https://khorihutama.github.io/tumbuh-kembang/"
+        },
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/tumbuh-kembang"
+        }
+      ],
+      "state": "Live",
+      "status": "Static site on GitHub Pages; no backend or build step."
+    },
     "page": {
       "description": "Case study: a static, mobile-first Denver II-style screening aid with 108 milestones, simplified scoring, corrected age, and no backend — nothing leaves the browser.",
       "ogDescription": "A static screening aid with 108 milestones and no backend. Case study by Khori Hutama.",
@@ -106,6 +121,21 @@
       "live": "https://gaji-art.bytama.my.id/",
       "github": "https://github.com/khorihutama/gaji-art"
     },
+    "matrix": {
+      "domain": "Web app · household payroll",
+      "proof": [
+        {
+          "label": "Live demo",
+          "url": "https://gaji-art.bytama.my.id/"
+        },
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/gaji-art"
+        }
+      ],
+      "state": "Live",
+      "status": "Deployed on Cloudflare; Vitest unit tests cover the salary engine."
+    },
     "page": {
       "description": "Case study: a mobile-first React payroll and cash-advance calculator that accrues pay per calendar day, carries debt forward, and runs entirely in the browser.",
       "ogDescription": "Pay accrued per calendar day, cash advances carried forward as debt, no backend. Case study by Khori Hutama.",
@@ -192,6 +222,21 @@
     "links": {
       "live": "https://ambulansku.my.id/",
       "github": "https://github.com/khorihutama/ambulansku"
+    },
+    "matrix": {
+      "domain": "Full-stack · AI triage + geospatial search",
+      "proof": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/ambulansku"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/khorihutama/ambulansku/actions/workflows/ci.yml"
+        }
+      ],
+      "state": "Hackathon MVP",
+      "status": "CI runs typecheck, lint, build, and Vitest on every push."
     },
     "page": {
       "description": "Case study: an AI-powered triage in natural Indonesian with geospatial search for nearby ambulances and healthcare facilities, built as a PWA during a Vibathon.",
@@ -574,6 +619,25 @@
           "url": "https://github.com/khorihutama/kelana-web"
         }
       ]
+    },
+    "matrix": {
+      "domain": "Backend API + PWA · travel booking",
+      "proof": [
+        {
+          "label": "API repo",
+          "url": "https://github.com/khorihutama/kelana-api"
+        },
+        {
+          "label": "Web repo",
+          "url": "https://github.com/khorihutama/kelana-web"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/khorihutama/kelana-api/actions/workflows/ci.yml"
+        }
+      ],
+      "state": "Runs locally",
+      "status": "Docker Compose for PostgreSQL and Redis; CI runs unit and integration tests plus OpenAPI lint; Playwright e2e for the PWA."
     }
   },
   {
@@ -596,6 +660,21 @@
           "url": "https://github.com/khorihutama/hadir"
         }
       ]
+    },
+    "matrix": {
+      "domain": "Backend · microservices for HR attendance",
+      "proof": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/hadir"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/khorihutama/hadir/actions/workflows/ci.yml"
+        }
+      ],
+      "state": "Runs locally",
+      "status": "One Docker Compose command starts 7 apps with PostgreSQL, RabbitMQ, and MongoDB; CI runs build, lint, typecheck, and tests."
     }
   },
   {
@@ -613,6 +692,17 @@
           "url": "https://github.com/khorihutama/rukun"
         }
       ]
+    },
+    "matrix": {
+      "domain": "AI agent · permission-aware retrieval",
+      "proof": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/rukun"
+        }
+      ],
+      "state": "Hackathon entry",
+      "status": "Tencent Cloud Hackathon Indonesia 2026 submission with 20 scripted test cases."
     }
   },
   {
@@ -634,6 +724,17 @@
           "url": "https://github.com/khorihutama/viewfinder-go"
         }
       ]
+    },
+    "matrix": {
+      "domain": "Systems · Windows video capture",
+      "proof": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/viewfinder-go"
+        }
+      ],
+      "state": "Desktop app",
+      "status": "Go app with a native C++ D3D11 renderer; Go unit tests for capture and input."
     }
   },
   {

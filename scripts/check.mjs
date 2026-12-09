@@ -187,6 +187,10 @@ export async function check({ root = ROOT, dist = join(root, 'dist'), git = true
   const sampleLinks = (tplProjects.match(/"url"<\/span>/g) || []).length;
   if (sampleLinks !== liveCount) fail(`playground /projects?status=live lists ${sampleLinks} apps, data has ${liveCount}`);
 
+  const matrixRows = [...home.matchAll(/<tr id="m-([a-z0-9-]+)">/g)].map((m) => m[1]);
+  const withMatrix = projects.filter((p) => p.matrix).map((p) => p.slug);
+  if (JSON.stringify(matrixRows) !== JSON.stringify(withMatrix)) fail(`end-to-end matrix rows ${matrixRows.join(',')} != projects with matrix ${withMatrix.join(',')}`);
+
   const withPage = projects.filter((p) => p.page).map((p) => p.slug).sort();
   const built = htmlFiles.filter((r) => /^projects\/[^/]+\/index\.html$/.test(r)).map((r) => r.split('/')[1]).sort();
   if (JSON.stringify(built) !== JSON.stringify(withPage)) fail(`case-study pages ${built.join(',')} != projects with page ${withPage.join(',')}`);

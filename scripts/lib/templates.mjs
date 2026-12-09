@@ -187,6 +187,32 @@ function projectCard(p) {
     </article></li>`;
 }
 
+// End-to-end matrix: one scannable row per public project that has a `matrix` entry.
+// Stacks into labelled cards on narrow screens (CSS reads data-label), so the page never scrolls sideways.
+function matrixTable(projects) {
+  const rows = projects.filter((p) => p.matrix);
+  if (!rows.length) return '';
+  const row = (p) => {
+    const m = p.matrix;
+    const proof = m.proof.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.label)} ↗</a></li>`).join('');
+    return `      <tr id="m-${p.slug}">
+        <th scope="row"><a href="#p-${p.slug}">${esc(p.name)}</a></th>
+        <td data-label="Domain">${esc(m.domain)}</td>
+        <td data-label="Proof"><ul class="proof">${proof}</ul></td>
+        <td data-label="End-to-end status"><span class="badge ${m.state === 'Live' ? 'live' : 'code'}">${esc(m.state)}</span> ${esc(m.status)}</td>
+      </tr>`;
+  };
+  return `
+  <h3 class="matrix-h" id="h-matrix">End-to-end matrix</h3>
+  <p class="matrix-note">What each public project proves, and how far it runs. Live demos are listed only when they answer; private NDA work has no public proof and stays in the case studies below.</p>
+  <table class="matrix" aria-labelledby="h-matrix">
+    <thead><tr><th scope="col">Project</th><th scope="col">Domain</th><th scope="col">Proof</th><th scope="col">End-to-end status</th></tr></thead>
+    <tbody>
+${rows.map(row).join('\n')}
+    </tbody>
+  </table>`;
+}
+
 function projectsSection(site, model) {
   const n = site.nav[4];
   const total = model.projects.length;
@@ -195,7 +221,7 @@ function projectsSection(site, model) {
   return `<section id="projects" aria-labelledby="h-proj">
   ${eyebrow(n.verb, n.path, n.code)}
   <h2 id="h-proj">Projects</h2>
-  <p class="lead">${inline(site.projectsLead)}</p>
+  <p class="lead">${inline(site.projectsLead)}</p>${matrixTable(model.projects)}
   <div class="filter" id="pfilter" role="tablist" aria-label="Filter projects by category" hidden>
     ${tabs}
   </div>

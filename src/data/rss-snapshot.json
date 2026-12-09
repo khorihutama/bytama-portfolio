@@ -1,8 +1,32 @@
 {
-  "fetchedAt": "2026-11-27",
+  "fetchedAt": "2026-12-09",
   "source": "https://blog.bytama.my.id/rss.xml",
-  "total": 13,
+  "total": 17,
   "items": [
+    {
+      "title": "Idempotent webhooks in practice",
+      "link": "https://blog.bytama.my.id/idempotent-webhooks-in-practice/",
+      "description": "Verify before you parse, record the event before you act, and let the state machine refuse to go backwards.",
+      "published": "2026-12-08T01:00:00.000Z"
+    },
+    {
+      "title": "Seat locks without double booking",
+      "link": "https://blog.bytama.my.id/seat-locks-without-double-booking/",
+      "description": "A hold that expires on its own, survives a crashed process, and cannot be oversold by two requests arriving at the same millisecond.",
+      "published": "2026-12-05T01:00:00.000Z"
+    },
+    {
+      "title": "Expose Ollama through ngrok with a token",
+      "link": "https://blog.bytama.my.id/expose-ollama-through-ngrok/",
+      "description": "Ollama has no authentication. Put it behind a traffic policy that rejects anything without a bearer token before the request reaches your machine.",
+      "published": "2026-12-02T01:00:00.000Z"
+    },
+    {
+      "title": "Clone one Google Drive account into another with rclone",
+      "link": "https://blog.bytama.my.id/clone-google-drive-with-rclone/",
+      "description": "Two remotes, one copy command, and the flag that keeps the data on Google's side instead of downloading it twice.",
+      "published": "2026-11-29T01:00:00.000Z"
+    },
     {
       "title": "Shrink Docker Desktop's virtual disk on Windows",
       "link": "https://blog.bytama.my.id/shrink-docker-desktop-vhdx-on-windows/",

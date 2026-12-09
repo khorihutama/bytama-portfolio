@@ -49,6 +49,7 @@ dist/                     build output (git-ignored)
 
 - the project cards and the `ALL / LIVE APPS / APPSEC / NDA / OPEN SOURCE / API` filter counts
 - the hero metric "Live apps" and the playground sample `GET /projects?status=live`
+- the end-to-end matrix in Projects: one row per entry with a `matrix` object (domain, proof links, state, status); NDA entries cannot have one
 - one case-study page at `/projects/<slug>/` for every entry that has a `page` object
 - `sitemap.xml` (home, `/resume/`, and every case-study page)
 - the project links on `/resume/` (the resume lists projects by `slug`)

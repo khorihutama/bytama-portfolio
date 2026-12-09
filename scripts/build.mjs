@@ -35,6 +35,11 @@ export function validate(site, projects) {
     if (p.category === 'nda' && (p.links?.live || p.links?.github || p.links?.repos)) errors.push(`${at}: NDA entries must not link to code or deployments`);
     if (p.category === 'nda' && !p.ndaNote) errors.push(`${at}: NDA entries need ndaNote`);
     if (p.category === 'live' && !p.links?.live) errors.push(`${at}: live entries need links.live`);
+    if (p.matrix) {
+      if (p.category === 'nda') errors.push(`${at}: NDA entries stay out of the end-to-end matrix (no public proof)`);
+      for (const k of ['domain', 'state', 'status']) if (!p.matrix[k]) errors.push(`${at}: matrix.${k} missing`);
+      if (!p.matrix.proof?.length || p.matrix.proof.some((x) => !x.label || !/^https:\/\//.test(x.url || ''))) errors.push(`${at}: matrix.proof needs labelled https links`);
+    }
     if (p.page) {
       for (const k of ['description', 'ogDescription', 'role', 'lead', 'facts', 'sections', 'schema']) if (!p.page[k]) errors.push(`${at}: page.${k} missing`);
       if (p.page.schema?.type === 'SoftwareApplication' && !p.links?.live) errors.push(`${at}: SoftwareApplication pages need links.live`);

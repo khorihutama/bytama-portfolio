@@ -181,6 +181,30 @@ a.badge:hover{border-color:currentColor}
 .oss li{padding:10px 0;border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
 .oss li:first-child{border-top:0}
 .oss a{font:600 13.5px var(--mono)}
+/* end-to-end matrix: a table on wide screens, labelled cards below 760px */
+.matrix-h{margin:8px 0 4px}
+.matrix-note{font-size:14.5px;max-width:68ch}
+.matrix{width:100%;border-collapse:separate;border-spacing:0;margin:0 0 28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);font-size:14.5px}
+.matrix th,.matrix td{padding:8px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.matrix thead th{border-top:0;background:var(--sunk);font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding-top:10px;padding-bottom:10px}
+.matrix thead th:first-child{border-top-left-radius:var(--r)}.matrix thead th:last-child{border-top-right-radius:var(--r)}
+.matrix tbody th{font:600 13.5px var(--mono);white-space:nowrap}
+.matrix tbody th a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.matrix td{color:var(--soft);padding-top:18px}
+.matrix td:nth-child(3){padding-top:8px}
+.matrix .badge{margin-right:4px}
+.proof{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap;gap:0 12px}
+.proof a{display:inline-flex;align-items:center;min-height:44px;font:600 12.5px var(--mono);white-space:nowrap}
+@media (max-width:759px){
+  .matrix,.matrix tbody,.matrix tr,.matrix th,.matrix td{display:block}
+  .matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .matrix tr{border-top:1px solid var(--line);padding:4px 0 10px}
+  .matrix tbody tr:first-child{border-top:0}
+  .matrix th,.matrix td,.matrix td:nth-child(3){border-top:0;padding:2px 16px}
+  .matrix td{padding-top:6px}
+  .proof{flex-wrap:wrap}
+  .matrix td::before{content:attr(data-label);display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
+}
 
 /* GET /writing */
 .posts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
