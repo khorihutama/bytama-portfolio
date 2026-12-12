@@ -92,10 +92,10 @@ test('validate rejects bad data before anything is written', async () => {
   try {
     const site = await readJson(join(box.root, 'src/data/site.json'));
     const projects = await readJson(join(box.root, 'src/data/projects.json'));
-    assert.throws(() => validate(site, [...projects, projects[0]]), /duplicate slug/);
-    assert.throws(() => validate(site, [{ ...projects[3], links: { github: 'https://github.com/x/y' } }]), /NDA entries must not link/);
-    assert.throws(() => validate(site, [{ ...projects[0], category: 'other' }]), /category must be/);
     const nda = projects.find((p) => p.category === 'nda');
+    assert.throws(() => validate(site, [...projects, projects[0]]), /duplicate slug/);
+    assert.throws(() => validate(site, [{ ...nda, links: { github: 'https://github.com/x/y' } }]), /NDA entries must not link/);
+    assert.throws(() => validate(site, [{ ...projects[0], category: 'other' }]), /category must be/);
     assert.throws(() => validate(site, [{ ...nda, matrix: { domain: 'x', state: 'x', status: 'x', proof: [] } }]), /NDA entries stay out of the end-to-end matrix/);
     const withMatrix = projects.find((p) => p.matrix);
     assert.throws(() => validate(site, [{ ...withMatrix, matrix: { ...withMatrix.matrix, proof: [{ label: 'Repo', url: 'http://x' }] } }]), /labelled https links/);

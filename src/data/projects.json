@@ -298,6 +298,45 @@
     }
   },
   {
+    "slug": "nookwatch",
+    "category": "live",
+    "catLabel": "Live app",
+    "name": "Nookwatch",
+    "title": "Nookwatch — privacy-first Android baby monitor",
+    "summary": "Turns a spare Android phone (8.0+) into a room camera with on-demand WebRTC streaming (DTLS-SRTP), a Go + SQLite signaling server, and a bilingual React PWA viewer. Supports single-use QR pairing, rate limits, append-only audit logs, client BYO-TURN, and a standalone Wi-Fi LAN mode with no external server.",
+    "tags": [
+      "Go",
+      "Kotlin",
+      "WebRTC",
+      "React",
+      "TypeScript",
+      "SQLite"
+    ],
+    "links": {
+      "live": "https://nookwatch.bytama.my.id/",
+      "github": "https://github.com/khorihutama/nookwatch"
+    },
+    "matrix": {
+      "domain": "Android + Go + PWA · privacy-first baby monitor",
+      "proof": [
+        {
+          "label": "Live demo",
+          "url": "https://nookwatch.bytama.my.id/"
+        },
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/nookwatch"
+        },
+        {
+          "label": "APK v0.1.0",
+          "url": "https://github.com/khorihutama/nookwatch/releases/tag/v0.1.0"
+        }
+      ],
+      "state": "Live",
+      "status": "Deployed viewer and Go signaling on nookwatch.bytama.my.id via Cloudflare Tunnel plus downloadable Android APK v0.1.0; verified with 77 Go -race, 85 Vitest, and 77 Android JUnit tests."
+    }
+  },
+  {
     "slug": "multi-agent-llm-pipeline",
     "category": "nda",
     "catLabel": "AppSec · private",
@@ -735,6 +774,40 @@
       ],
       "state": "Desktop app",
       "status": "Go app with a native C++ D3D11 renderer; Go unit tests for capture and input."
+    }
+  },
+  {
+    "slug": "rumahnet",
+    "category": "oss",
+    "catLabel": "Open source",
+    "name": "RumahNet",
+    "title": "rumahnet",
+    "summary": "Single-binary ARM64 Go (no cgo) home network node for an Armbian box (HG680P): collects read-only Huawei HG8245W5-6T ONT Telnet telemetry into SQLite (handling reboots and 32-bit counter wraps), serves an embedded zero-CDN offline LAN dashboard, and runs a read-only Telegram alert/command bot.",
+    "tags": [
+      "Go",
+      "SQLite",
+      "ARM64",
+      "Telnet",
+      "Telegram Bot"
+    ],
+    "links": {
+      "repos": [
+        {
+          "label": "rumahnet",
+          "url": "https://github.com/khorihutama/rumahnet"
+        }
+      ]
+    },
+    "matrix": {
+      "domain": "Systems · home network telemetry + Telegram bot",
+      "proof": [
+        {
+          "label": "Repo",
+          "url": "https://github.com/khorihutama/rumahnet"
+        }
+      ],
+      "state": "Runs locally",
+      "status": "Single static ARM64 Go binary on a home Armbian node with SQLite, embedded offline LAN dashboard, and read-only Telegram bot/alerts."
     }
   },
   {
